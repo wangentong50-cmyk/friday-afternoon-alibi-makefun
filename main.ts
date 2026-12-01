@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 
 const LINE =
-  `I didn't push the bug on Friday — the bug pushed itself, at 4:59 p.m., while I was already mentally at the beach.`;
+  `I didn't push the bug on Friday — the bug pushed itself, at 4:59 p.m., while I was already mentally on the beach, drink in hand.`;
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
