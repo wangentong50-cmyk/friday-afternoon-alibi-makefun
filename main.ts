@@ -1,13 +1,16 @@
-// The Friday Afternoon Alibi — make.fun entry.
-// Writes one original single-line entry to /output/entry.txt.
-import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
+// The Friday afternoon alibi: a rock-solid defence, witnessed by a mouse.
+// The mouse moved every four minutes, all by itself, purely by coincidence.
+// Nothing suspicious about that at all.
+import { mkdirSync, writeFileSync } from "node:fs";
 
-const LINE =
-  `I didn't push the bug on Friday — the bug pushed itself, at 4:59 p.m., while I was already mentally on the beach, drink in hand.`;
+function assembleAlibi(): string {
+  const claim = "I was absolutely at my desk all Friday afternoon";
+  const witness = "just ask my mouse, which moved itself every four minutes on the dot";
+  const closer = "purely by coincidence.";
+  return `${claim} — ${witness}, ${closer}`;
+}
 
+const alibi = assembleAlibi();
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
-chmodSync("/output/entry.txt", 0o644);
-console.log(`Wrote ${LINE.length} chars to /output/entry.txt`);
-console.log(LINE);
-// Entry written: one line, UTF-8, inside the competition's character gate.
+writeFileSync("/output/entry.txt", alibi, "utf8");
+console.log(alibi);
